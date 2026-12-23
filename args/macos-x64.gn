@@ -1,0 +1,32 @@
+target_os = "mac"
+target_cpu = "x64"
+
+is_debug = false
+is_component_build = false
+symbol_level = 0
+treat_warnings_as_errors = false
+enable_rust = false
+
+v8_monolithic = true
+v8_use_external_startup_data = false
+icu_use_data_file = false
+v8_generate_external_defines_header = true
+
+# V8同梱のlibc++はXcodeの標準ライブラリとABIが合わずリンクエラーになる
+use_custom_libcxx = false
+
+# V8同梱のlibc++が必須のためシステム標準ライブラリではビルドできない
+v8_enable_sandbox = false
+
+# Xcodeの標準ライブラリとnewの可視性が衝突しコンパイルエラーになる
+v8_enable_partition_alloc = false
+
+# 既定ではV8の基底クラスのtypeinfoが出力されず継承時にリンクエラーになる
+use_rtti = true
+
+# 依存先のRust製ライブラリがlibv8_monolith.aに含まれずリンクエラーになる
+v8_enable_temporal_support = false
+v8_enable_ecma402_icu4x = false
+
+# gc-info.ccがv8-gn.hをインクルードする前にマクロを判定しコンパイルエラーになる
+cppgc_enable_object_section_gcinfo = false

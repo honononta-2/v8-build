@@ -1,0 +1,25 @@
+target_os = "win"
+target_cpu = "x64"
+
+is_debug = false
+is_component_build = false
+symbol_level = 0
+treat_warnings_as_errors = false
+use_rtti = true
+enable_rust = false
+
+v8_monolithic = true
+v8_use_external_startup_data = false
+icu_use_data_file = false
+v8_generate_external_defines_header = true
+v8_enable_partition_alloc = false
+
+# V8同梱のlibc++はMSVCの標準ライブラリとABIが合わずリンクエラーになる
+use_custom_libcxx = false
+
+# V8同梱のlibc++が必須のためシステム標準ライブラリではビルドできない
+v8_enable_sandbox = false
+
+# 依存先のRust製ライブラリがv8_monolith.libに含まれずリンクエラーになる
+v8_enable_temporal_support = false
+v8_enable_ecma402_icu4x = false
